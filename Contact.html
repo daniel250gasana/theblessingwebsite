@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Page Title & Favicon -->
+    <title>Contact Us - Ecole the Blessing</title>
+    <link rel="icon" type="image/jpeg" href="assets/images/logo.jpeg">
+    
+    <!-- Custom CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Font Awesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <link rel="icon" type="image/jpeg" href="logo.jpeg">
+      <script src="script.js" defer></script>
+</head>
+<body>
+
+     <!-- ================= HEADER / NAVBAR ================= -->
+    <header class="main-header">
+    <div class="container nav-container">
+        <!-- Logo with Image -->
+        <a href="index.html" class="logo">
+            <img src="logo.jpeg" alt="École The Blessing Logo" class="school-logo-img">
+            <span>Ecole The Blessing</span>
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle Navigation">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- SINGLE NAVIGATION LIST -->
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html" class="active-link"><i class="fas fa-home"></i> <span>Home</span></a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> <span>About Us</span></a></li>
+            <li><a href="academics.html"><i class="fas fa-building"></i> <span>Academics</span></a></li>
+            <li><a href="gallery.html"><i class="fas fa-images"></i> <span>Gallery</span></a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> <span>Contact Us</span></a></li>
+        </ul>
+    </div>
+</header>
+
+    <!-- Page Content will go here -->
+
+    <!-- JavaScript for Mobile Menu -->
+    <script>
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-menu");
+
+        // Toggle mobile menu on click
+        hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        });
+
+        // Close menu when a link is clicked
+        document.querySelectorAll(".nav-link").forEach(n => n.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navMenu.classList.remove("active");
+        }));
+    </script>
+
+    <!-- ================= CONTACT INFO CARDS ================= -->
+    <section class="contact-info-section">
+        <div class="container">
+            <div class="contact-cards-grid">
+                
+                <!-- Card 1: Address -->
+                <div class="contact-card">
+                    <div class="contact-card-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Our Location</h3>
+                    <p>Karuruma (Mu Makawa), Kigali<br>Near the station</p>
+                </div>
+
+                <!-- Card 2: Phone -->
+                <div class="contact-card">
+                    <div class="contact-card-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Phone Number</h3>
+                    <p><a href="tel:+250788755307">+250 788 501 645</a></p>
+                </div>
+
+                <!-- Card 3: Email -->
+                <div class="contact-card">
+                    <div class="contact-card-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email Address</h3>
+                    <p><a href="mailto:info@ecoletheblessing.co.rw">ecoletheblessing2019@gmail.com</a></p>
+                </div>
+
+                <!-- Card 4: Working Hours -->
+                <div class="contact-card">
+                    <div class="contact-card-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Office Hours</h3>
+                    <p>Mon - Fri: 7:30 AM - 5:00 PM<br>Sat - Sun: Closed</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT FORM & MAP SECTION ================= -->
+    <section class="contact-main-section">
+        <div class="container">
+            <div class="contact-wrapper">
+                
+                <!-- ================= CONTACT FORM SECTION ================= -->
+<div class="contact-form-card">
+    
+    <!-- Form Title & Badge -->
+    <div class="form-header">
+        <span class="sub-title-badge" 
+              data-en="GET IN TOUCH" 
+              data-rw="TUBAVIKISHE" 
+              data-fr="CONTACTEZ-NOUS">
+            GET IN TOUCH
+        </span>
+        <h2 data-en="Send Us a Message" 
+            data-rw="Yoherereza Ubutumwa" 
+            data-fr="Envoyez-nous un Message">
+            Send Us a <span class="highlight">Message</span>
+        </h2>
+        <p data-en="Have questions or need information about admissions? Fill out the form below."
+           data-rw="Ufite ibibazo cyangwa ushaka amakuru ku bwinjiriro? Uzuza iyi fomu hano nsi."
+           data-fr="Vous avez des questions ou besoin d'informations? Remplissez le formulaire ci-dessous.">
+            Have questions or need information about admissions? Fill out the form below.
+        </p>
+    </div>
+
+    <!-- Contact Form -->
+    <form action="https://formspree.io/f/xvkpqvvr" method="POST" class="contact-form">
+        
+        <!-- Grid for Name & Email -->
+        <div class="form-row">
+            <!-- Full Name -->
+            <div class="input-group">
+                <label for="fullName" data-en="Full Name" data-rw="Izina Ryose" data-fr="Nom Complet">Full Name</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="fullName" name="name" placeholder="John Doe" required>
+                </div>
+            </div>
+
+            <!-- Email Address -->
+            <div class="input-group">
+                <label for="email" data-en="Email Address" data-rw="Imeri" data-fr="Adresse Email">Email Address</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" id="email" name="email" placeholder="example@gmail.com" required>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid for Phone & Subject -->
+        <div class="form-row">
+            <!-- Phone Number -->
+            <div class="input-group">
+                <label for="phone" data-en="Phone Number" data-rw="Telefone" data-fr="Numéro de Téléphone">Phone Number</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-phone input-icon"></i>
+                    <input type="tel" id="phone" name="phone" placeholder="+250 788 000 000">
+                </div>
+            </div>
+
+            <!-- Topic / Subject -->
+            <div class="input-group">
+                <label for="subject" data-en="Inquiry Subject" data-rw="Icyo Baza" data-fr="Sujet de la Demande">Inquiry Subject</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-list input-icon"></i>
+                    <select id="subject" name="subject" required>
+                        <option value="" disabled selected data-en="Select Topic" data-rw="Hitamo Icyo Baza" data-fr="Sélectionnez un sujet">Select Topic</option>
+                        <option value="admissions" data-en="Admissions & Enrollment" data-rw="Kwinjira mu Ikigo" data-fr="Admissions">Admissions & Enrollment</option>
+                        <option value="academics" data-en="Academic Programs" data-rw="Gahunda z'Inyigisho" data-fr="Programmes Académiques">Academic Programs</option>
+                        <option value="general" data-en="General Question" data-rw="Ibibazo Bisanzwe" data-fr="Question Générale">General Question</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message Box -->
+        <div class="input-group">
+            <label for="message" data-en="Your Message" data-rw="Ubutumwa Bwawe" data-fr="Votre Message">Your Message</label>
+            <div class="input-wrapper textarea-wrapper">
+                <i class="fas fa-comment-dots input-icon"></i>
+                <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-submit">
+            <span data-en="Send Message" data-rw="Ohereza Ubutumwa" data-fr="Envoyer le Message">Send Message</span>
+            <i class="fas fa-paper-plane"></i>
+        </button>
+
+    </form>
+</div>
+
+                  <!-- ================= LOCATION MAP ================= -->
+<div class="map-wrapper" style="position: relative; width: 100%; height: 720px; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-top: 30px;">
+            <iframe 
+                title="École The Blessing Location Map"
+                src="https://maps.google.com/maps?q=-1.8955,30.0543+(Ecole%20The%20Blessing)&t=&z=16&ie=UTF8&iwloc=B&output=embed" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- ================= GLOBAL FOOTER ================= -->
+<footer class="footer">
+    <div class="container footer-grid">
+        <!-- Col 1: About -->
+        <div class="footer-col">
+            <a href="index.html" class="footer-logo">
+                <img src="logo.jpeg" alt="Ecole the Blessing Logo" class="footer-logo-img"> 
+                <span>Ecole the Blessing</span>
+            </a>
+            <p>Nurturing bright minds, shaping future leaders, and building a foundation for lifelong learning and success.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                <li><a href="academics.html"><i class="fas fa-chevron-right"></i> Academics</a></li>
+                <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+            </ul>
+        </div>
+
+        <!-- Col 3: Contact Info -->
+        <div class="footer-col">
+            <h3>Get In Touch</h3>
+            <ul class="contact-details">
+                <li><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</li>
+                <li><i class="fas fa-phone"></i> +250 788 501 645/+250 788 755 307</li>
+                <li><i class="fas fa-envelope"></i> ecoletheblessing2019@gmail.com</li>
+                <li><i class="fas fa-clock"></i> Mon - Fri: 7:00 AM - 4:30 PM</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container">
+            <p>&copy; 2026 Ecole the Blessing. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+    
+
+</body>
+</html>

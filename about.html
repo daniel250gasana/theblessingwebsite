@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Ecole the Blessing</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+     <!-- Page Title & Favicon -->
+    <title>Contact Us - Ecole the Blessing</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <!-- (Include your standard navbar here) -->
+      <!-- ================= HEADER / NAVBAR ================= -->
+    <header class="main-header">
+    <div class="container nav-container">
+        <!-- Logo with Image -->
+        <a href="index.html" class="logo">
+            <img src="logo.jpeg" alt="École The Blessing Logo" class="school-logo-img">
+            <span>Ecole The Blessing</span>
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle Navigation">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- SINGLE NAVIGATION LIST -->
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html" class="active-link"><i class="fas fa-home"></i> <span>Home</span></a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> <span>About Us</span></a></li>
+            <li><a href="academics.html"><i class="fas fa-building"></i> <span>Academics</span></a></li>
+            <li><a href="gallery.html"><i class="fas fa-images"></i> <span>Gallery</span></a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> <span>Contact Us</span></a></li>
+        </ul>
+    </div>
+</header>
+    <!-- Page Content will go here -->
+
+    <!-- JavaScript for Mobile Menu -->
+    <script>
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-menu");
+
+        // Toggle mobile menu on click
+        hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        });
+
+        // Close menu when a link is clicked
+        document.querySelectorAll(".nav-link").forEach(n => n.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navMenu.classList.remove("active");
+        }));
+    </script>
+
+
+    <!-- ================= PAGE BANNER ================= -->
+    <section class="page-banner">
+        <div class="banner-overlay"></div>
+        <div class="container banner-content text-center">
+            <h1>About <span class="highlight">Ecole the Blessing</span></h1>
+            <p>Nurturing bright minds and shaping future leaders in Kigali, Rwanda.</p>
+        </div>
+    </section>
+
+   <!-- ================= SCHOOL OVERVIEW / STORY ================= -->
+<section class="about-overview section-padding">
+    <div class="container about-grid">
+        
+        <!-- Image Slider Container -->
+        <div class="about-image-slider">
+            <div class="about-slide active">
+                <img src="10.jpeg" alt="Ecole the Blessing Nursery Students">
+            </div>
+            <div class="about-slide">
+                <img src="6.jfif" alt="Ecole the Blessing Lower Primary Students">
+            </div>
+            <div class="about-slide">
+                <img src="3.jfif" alt="Ecole the Blessing Upper Primary Students">
+            </div>
+
+            <!-- Slider Dots/Indicators -->
+            <div class="slider-dots">
+                <span class="dot active" onclick="currentSlide(0)"></span>
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+            </div>
+        </div>
+
+        <div class="about-text">
+            <span class="sub-title">Our Story</span>
+            <h2>Building a Strong Foundation for <span class="highlight">Lifelong Success</span></h2>
+            <p data-en="Ecole the Blessing is dedicated to delivering high-quality education that blends academic excellence with moral character development. Our safe, supportive, and modern learning environment empowers students from nursery through primary levels to explore their potential, embrace discipline, and excel in every aspect of life."
+               data-rw="Ecole the Blessing yiyemeje gutanga uburezi bufite ireme ryinshi buhuza ubuhanga mu masomo n'ubushobozi mu myitwarire myiza. Inderero yacu itekanye, ishyigikira kandiigezweho iha abana ubushobozi kuva mu ncuke kugeza mu mashuri abanza bwo kuzamura impano zabo, kugira ikinyabupfura, no gutsinda mu mibereho yose."
+               data-fr="L'École the Blessing s'engage à fournir une éducation de haute qualité qui allie l'excellence académique au développement du caractère moral. Notre environnement d'apprentissage sûr, encourageant et moderne permet aux élèves, de la maternelle au primaire, d'explorer leur potentiel, d'adopter la discipline et d'exceler dans tous les aspects de la vie.">
+               Ecole the Blessing is dedicated to delivering high-quality education that blends academic excellence with moral character development. Our safe, supportive, and modern learning environment empowers students from nursery through primary levels to explore their potential, embrace discipline, and excel in every aspect of life.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+    <!-- ================= MISSION, VISION & VALUES ================= -->
+<section class="mission-vision section-padding">
+    <div class="container">
+        
+        <!-- SECTION HEADER -->
+        <div class="section-header text-center">
+            <span class="sub-title-badge" 
+                  data-en="FOUNDATION & VALUES" 
+                  data-rw="INSHINGIRO N'INDANGAGACIRO" 
+                  data-fr="FONDATIONS ET VALEURS">
+                FOUNDATION & VALUES
+            </span>
+
+            <h2 class="section-title" 
+                data-en="Our Core Pillars" 
+                data-rw="Inkingi Zacu z'Inshingiro" 
+                data-fr="Nos Piliers Fondamentaux">
+                Our Core <span class="highlight">Pillars</span>
+            </h2>
+
+            <div class="heading-line"></div>
+
+            <p class="section-description" 
+               data-en="Guiding principles that define our purpose, direct our vision, and inspire our everyday teaching at Ecole the Blessing."
+               data-rw="Indangagaciro n'inshingiro zituyobora mu kubaka ahazaza heza h'abana b'Ecole the Blessing."
+               data-fr="Les principes directeurs qui définissent notre mission, orientent notre vision et inspirent notre enseignement quotidien.">
+                Guiding principles that define our purpose, direct our vision, and inspire our everyday teaching at Ecole the Blessing.
+            </p>
+        </div>
+
+        <!-- CORE PILLARS CARDS GRID -->
+<div class="pillar-grid">
+    
+    <!-- Pillar 1: Vision (NOW FIRST) -->
+    <div class="pillar-card">
+        <div class="pillar-icon-box">
+            <i class="fas fa-eye"></i>
+        </div>
+        <h3 data-en="Our Vision" 
+            data-rw="Icyerekezo Cyacu" 
+            data-fr="Notre Vision">
+            Our Vision
+        </h3>
+        <p data-en="To be a premier educational institution in Rwanda recognized for nurturing confident, disciplined, and visionary future leaders."
+           data-rw="Kuba ikigo cy'intangarugero mu Rwanda kizwiho kurera abana bafite ikinyabupfura n'icyerekezo cy'ahazaza."
+           data-fr="Être une institution éducative de premier plan au Rwanda, reconnue pour former des dirigeants confiants et disciplinés.">
+           To be a leading educational institution that inspires holistic excellence, empowering students to become innovative, confident, and compassionate global leaders.
+        </p>
+    </div>
+
+    <!-- Pillar 2: Mission (NOW SECOND) -->
+    <div class="pillar-card">
+        <div class="pillar-icon-box">
+            <i class="fas fa-bullseye"></i>
+        </div>
+        <h3 data-en="Our Mission" 
+            data-rw="Inshingano Yacu" 
+            data-fr="Notre Mission">
+            Our Mission
+        </h3>
+        <p data-en="To empower students by instilling broad knowledge, practical efficiency, and strong moral character rooted in cultural values."
+           data-rw="Guherekeza abana mu kubaka ubumenyi bwagutse, gukora neza, no kugira imyitwarire myiza ishingiye ku ndangagaciro."
+           data-fr="Autonomiser les élèves en leur inculquant des connaissances étendues, une efficacité pratique et un caractère moral ancré dans les valeurs.">
+            To empower students by instilling broad knowledge, practical efficiency, and strong moral character rooted in cultural values.
+        </p>
+    </div>
+
+    <!-- Pillar 3: Core Values -->
+    <div class="pillar-card">
+        <div class="pillar-icon-box">
+            <i class="fas fa-star"></i>
+        </div>
+        <h3 data-en="Core Values" 
+            data-rw="Indangagaciro" 
+            data-fr="Valeurs Fondamentales">
+            Core Values
+        </h3>
+        <p data-en="Excellence, Integrity, Discipline, Respect, and Innovation form the foundation of our daily school life and community."
+           data-rw="Ubwitonzi, Ubwiyunge, Ikinyabupfura, Respect, n'Ikoranabuhanga ni byo shingiro ry'ikigo cyacu."
+           data-fr="L'excellence, l'intégrité, la discipline, le respect et l'innovation constituent le fondement de notre communauté.">
+            Excellence, Integrity, Discipline, Respect, and Innovation form the foundation of our daily school life and community.
+        </p>
+    </div>
+
+</div>
+
+        </div>
+    </div>
+</section>
+
+   <!-- ================= STATS SECTION ================= -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            
+            <!-- 1. STUDENTS -->
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-number-wrapper">
+                    <span class="counter" data-target="400">0</span><span class="plus-sign">+</span>
+                </div>
+                <p class="stat-label">Total Students</p>
+            </div>
+
+            <!-- 2. GRADUATES -->
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="stat-number-wrapper">
+                    <span class="counter" data-target="60">0</span><span class="plus-sign">+</span>
+                </div>
+                <p class="stat-label">Graduates</p>
+            </div>
+
+            <!-- 3. STAFF -->
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div class="stat-number-wrapper">
+                    <span class="counter" data-target="25">0</span><span class="plus-sign">+</span>
+                </div>
+                <p class="stat-label">Qualified Staff</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+    <!-- ================= LEADERSHIP / PRINCIPAL MESSAGE ================= -->
+    <section class="leadership-section section-padding">
+        <div class="container leadership-grid">
+            <div class="leadership-text">
+                <span class="sub-title">Leadership Message</span>
+                <h2>Welcome from Our <span class="highlight">School Administration</span></h2>
+                <p>"At Ecole the Blessing, we believe that education is more than just passing exams; it is about raising principled individuals who will positively impact society. We work closely with parents to ensure every student thrives."</p>
+            </div>
+            <div class="leadership-image">
+                <img src="9.jpeg" alt="School Leadership">
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= GLOBAL FOOTER ================= -->
+    <!-- (Include your updated footer here) -->
+     <!-- ================= GLOBAL FOOTER ================= -->
+<footer class="footer">
+    <div class="container footer-grid">
+        <!-- Col 1: About -->
+        <div class="footer-col">
+            <a href="index.html" class="footer-logo">
+                <img src="logo.jpeg" alt="Ecole the Blessing Logo" class="footer-logo-img"> 
+                <span>Ecole the Blessing</span>
+            </a>
+            <p>Nurturing bright minds, shaping future leaders, and building a foundation for lifelong learning and success.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                <li><a href="academics.html"><i class="fas fa-chevron-right"></i> Academics</a></li>
+                <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+            </ul>
+        </div>
+
+        <!-- Col 3: Contact Info -->
+        <div class="footer-col">
+            <h3>Get In Touch</h3>
+            <ul class="contact-details">
+                <li><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</li>
+                <li><i class="fas fa-phone"></i> +250 788 501 645/+250 788 755 307</li>
+                <li><i class="fas fa-envelope"></i> ecoletheblessing2019@gmail.com</li>
+                <li><i class="fas fa-clock"></i> Mon - Fri: 7:00 AM - 4:30 PM</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container">
+            <p>&copy; 2026 Ecole the Blessing. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+    <!-- JS Counter Script -->
+    <script src="script.js">
+        
+document.addEventListener("DOMContentLoaded", function () {
+    const statsSection = document.querySelector('.stats-section');
+    const counters = document.querySelectorAll('.counter');
+    let hasAnimated = false; // Ensures counting happens only once
+
+    function startCounting() {
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'), 10);
+            if (isNaN(target)) return;
+
+            let current = 0;
+            const duration = 2000; // Takes 2 seconds to count up
+            const stepTime = 20;   // Updates every 20ms
+            const increment = target / (duration / stepTime);
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    counter.textContent = target; // Reaches exact final number
+                    clearInterval(timer);
+                } else {
+                    counter.textContent = Math.floor(current);
+                }
+            }, stepTime);
+        });
+    }
+
+    // IntersectionObserver listens for when you scroll down to this section
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            // Checks if section is scrolled into view (30% visible)
+            if (entry.isIntersecting && !hasAnimated) {
+                hasAnimated = true; // Mark as done so it won't repeat on scroll back up
+                startCounting();
+            }
+        });
+    }, {
+        threshold: 0.3 // Triggers when 30% of the section enters screen
+    });
+
+    if (statsSection) {
+        observer.observe(statsSection);
+    }
+});
+
+    </script>
+    
+</body>
+</html>

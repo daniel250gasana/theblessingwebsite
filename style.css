@@ -1,0 +1,3443 @@
+
+/* --- Global Styles & Variables --- */
+:root {
+  --primary-color: #2b5c8f;    /* Deep trustworthy blue */
+  --secondary-color: #ff9f1c;  /* Bright friendly orange */
+  --accent-color: #2ec4b6;     /* Fresh teal */
+  --dark-text: #2b2d42;
+  --light-bg: #f8f9fa;
+  --white: #ffffff;
+  --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--dark-text);
+  background-color: var(--light-bg);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- Top Info Bar --- */
+.top-bar {
+  background-color: var(--primary-color);
+  color: var(--white);
+  font-size: 0.85rem;
+  padding: 8px 0;
+}
+
+.top-bar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.contact-info span {
+  margin-right: 15px;
+}
+
+.contact-info i {
+  margin-right: 5px;
+  color: var(--secondary-color);
+}
+
+/* --- Navigation Header --- */
+.header {
+  background-color: var(--white);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  text-decoration: none;
+}
+/* Styling for the Logo Container (link) */
+.nav-logo {
+    display: flex; /* Makes the logo and text sit side-by-side */
+    align-items: center; /* Vertically centers the logo and text */
+    text-decoration: none; /* Removes underline from the link */
+    gap: 12px; /* Adds space between the logo image and the text */
+}
+
+/* Specific styling for the Logo Image itself */
+.logo-image {
+    height: 60px; /* Constrains the logo height, which will adjust the width automatically */
+    width: auto;  /* Maintains the original aspect ratio */
+    border-radius: 4px; /* Optional: adds very subtle rounding to the logo corners */
+}
+
+/* Styling for the School Name Text next to the logo */
+.logo-text {
+    font-size: 1.5rem; /* Large and bold, like a main brand title */
+    font-weight: 700;
+    color: var(--primary-color); /* Use the primary color we defined */
+}
+
+/* Special Case: On mobile (small screens), reduce logo size slightly to save space */
+@media (max-width: 768px) {
+    .logo-image {
+        height: 50px;
+    }
+    .logo-text {
+        font-size: 1.3rem;
+    }
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+  color: var(--secondary-color);
+  margin-right: 10px;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin-right:2vh;
+}
+
+.nav-item {
+  margin-left: 25px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--dark-text);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--primary-color);
+  
+}
+
+.btn-contact {
+  background-color: var(--secondary-color);
+  color: var(--white);
+  padding: 8px 18px;
+  border-radius: 20px;
+}
+
+.btn-contact:hover {
+  background-color: #e88e0f;
+  color: var(--white);
+}
+
+.hamburger {
+  display: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--primary-color);
+}
+
+/* --- Responsive Layout Rules --- */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 70px;
+    left: -100%;
+    flex-direction: column;
+    background-color: var(--white);
+    width: 100%;
+    text-align: center;
+    transition: var(--transition);
+    box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+    padding: 20px 0;
+  }
+
+  .nav-menu.active {
+    left: 0;
+  }
+
+  .nav-item {
+    margin: 15px 0;
+  }
+
+  .top-bar-content {
+    justify-content: center;
+    text-align: center;
+    gap: 5px;
+  }
+}
+/* =========================================
+   Hero Section Styling & Background Slider
+========================================= */
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh; /* Keeps hero full screen for ample height */
+  padding: 140px 20px 100px 20px; /* Generous top & bottom space above Explore button */
+  
+  /* Automated background slideshow transition */
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  animation: heroBgSlide 16s infinite ease-in-out;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+  color: var(--white);
+  text-align: center;
+  z-index: 1;
+}
+
+/* Background Image Slideshow Keyframes */
+@keyframes heroBgSlide {
+  0%, 20% {
+    background-image: url('2.jfif');
+  }
+  25%, 45% {
+    background-image: url('3.jfif');
+  }
+  50%, 70% {
+    background-image: url('../assets/images/4.jfif');
+  }
+  75%, 95% {
+    background-image: url('../assets/images/5.jfif');
+  }
+  100% {
+    background-image: url('../assets/images/2.jfif');
+  }
+}
+
+/* Dark Overlay for text legibility */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 850px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Space above the Explore More button */
+.hero-btns {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 30px; /* Extra breathing space above button */
+}
+
+/* =========================================
+   Typewriter Text Animation Fix
+========================================= */
+
+.typewriter-container {
+  display: inline-block;
+  margin-bottom: 20px;
+  max-width: 100%;
+}
+
+.hero-title.typewriter {
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid var(--secondary-color);
+  width: 0;
+  animation: 
+    typing 3.5s steps(30, end) forwards,
+    blink-caret 0.75s step-end infinite;
+}
+
+.hero-title span {
+  color: var(--secondary-color);
+}
+
+/* Typing keyframes */
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Cursor blink keyframes */
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: var(--secondary-color); }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .hero-title.typewriter {
+    font-size: 1.8rem;
+    white-space: normal;
+    width: 100%;
+    border-right: none;
+    animation: none;
+  }
+  
+  .hero {
+    padding: 100px 15px 60px 15px;
+  }
+}
+
+/* =========================================
+   Global Button Styles (Used here and later)
+========================================= */
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 12px 28px;
+  border-radius: 25px; /* Rounded corners */
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+/* Primary Button (Orange, filled) */
+.btn-primary {
+  background-color: var(--secondary-color);
+  color: var(--white);
+  border: 2px solid var(--secondary-color);
+}
+
+.btn-primary:hover {
+  background-color: transparent;
+  color: var(--secondary-color);
+}
+
+/* Secondary Button (Transparent, outlined) */
+.btn-secondary {
+  background-color: transparent;
+  color: var(--white);
+  border: 2px solid var(--white);
+}
+
+.btn-secondary:hover {
+  background-color: var(--white);
+  color: var(--primary-color);
+}
+
+/* =========================================
+   Step 2 Responsiveness
+========================================= */
+
+/* Enable smooth scrolling for anchor link jumps */
+html {
+  scroll-behavior: smooth;
+}
+
+/* =========================================
+   Hero Section Styling
+========================================= */
+
+/* =========================================
+   Step 2 Fix: Perfected Hero & Announcements Sizing
+========================================= */
+
+/* =========================================
+   Hero Section Styling (Increased Height & Tighter Bottom)
+========================================= */
+
+.hero {
+  position: relative;
+  width: 100%;
+  
+  /* Increased minimum height so the hero fills more vertical space */
+  min-height: 100vh; 
+  
+  /* Reduced bottom padding to bring the hero container close to the next section */
+  padding: 100px 20px 40px 20px;
+  
+  background: url('../assets/images/3.jfif') no-repeat center center/cover;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+  color: var(--white);
+  text-align: center;
+  z-index: 1;
+}
+
+/* =========================================
+   Principal's Greeting Section (Reduced Top Padding)
+========================================= */
+
+.principal-section {
+  /* Reduced top padding (40px) so the principal image sits close to the hero bottom */
+  padding: 40px 0 80px 0;
+  background-color: var(--white);
+}
+
+/* Extra margin above the button for additional space */
+.hero-btns {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 15px; /* Adds extra spacing above the button */
+}
+/* Semi-transparent dark overlay for high readability */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55); /* 55% overlay */
+  z-index: 2;
+}
+
+/* Hero Content Box with max-width limit */
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Prevent text overflow on typing animation */
+.typewriter-container {
+  max-width: 100%;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.hero-title.typewriter {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  border-right: 3px solid var(--secondary-color);
+  animation: 
+    typing 3.5s steps(30, end) forwards,
+    blink-caret 0.75s step-end infinite;
+}
+
+.hero-title span {
+  color: var(--secondary-color);
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  font-weight: 400;
+  max-width: 650px;
+  margin: 0 auto 35px auto;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+/* Announcement overlapping card container */
+.announcements {
+  background-color: var(--white);
+  padding: 30px 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 10;
+  
+  /* Lifts section cleanly over the hero bottom */
+  margin-top: -50px;
+  border-radius: 12px;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Mobile Responsiveness Adjustment */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 70vh;
+    padding: 60px 15px;
+  }
+
+  .hero-title.typewriter {
+    font-size: 1.6rem;
+    white-space: normal; /* Allows wrapping on small phone screens so it doesn't clip */
+    border-right: none;
+    animation: none;
+  }
+
+  .announcements {
+    margin-top: px;
+    padding: 20px 15px;
+  }
+}
+.announcement-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--secondary-color);
+  color: var(--white);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.announcement-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.announcement-card {
+  background-color: var(--light-bg);
+  padding: 18px 20px;
+  border-left: 4px solid var(--primary-color);
+  border-radius: 6px;
+  transition: var(--transition);
+}
+
+.announcement-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.announcement-card .date {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* =========================================
+   Principal's Greeting Section
+========================================= */
+.principal-section {
+  padding: 80px 0;
+  background-color: #ffffff;
+}
+
+.principal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.principal-img-box {
+  position: relative;
+}
+
+.principal-img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  display: block;
+}
+
+.principal-badge {
+  position: absolute;
+  bottom: -15px;
+  right: -15px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 12px 22px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.section-tag {
+  color: var(--secondary-color);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.principal-text h2 {
+  font-size: 2.2rem;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+.principal-text p {
+  margin-bottom: 15px;
+  color: #555;
+  font-size: 1.05rem;
+}
+
+.principal-signature {
+  margin-top: 25px;
+  border-left: 3px solid var(--secondary-color);
+  padding-left: 15px;
+}
+
+.principal-signature h3 {
+  color: var(--primary-color);
+  font-size: 1.1rem;
+}
+
+/* =========================================
+   Global Footer
+========================================= */
+.footer {
+  background-color: #1a2332;
+  color: #d1d5db;
+  padding-top: 60px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.footer-logo {
+  color: var(--white);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.footer-col h3 {
+  color: var(--white);
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.footer-col h3::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40px;
+  height: 3px;
+  background-color: var(--secondary-color);
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: #d1d5db;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.footer-col ul li a:hover {
+  color: var(--secondary-color);
+  padding-left: 5px;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.social-links a {
+  width: 38px;
+  height: 38px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  background-color: var(--secondary-color);
+}
+
+.contact-details li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-details i {
+  color: var(--secondary-color);
+}
+
+.footer-bottom {
+  background-color: #111827;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* =========================================
+   Mobile Adjustments for Step 2
+========================================= */
+@media (max-width: 768px) {
+  .principal-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .principal-badge {
+    right: 10px;
+    bottom: -10px;
+  }
+}
+/* =========================================
+   Values & Strengths Cards Section
+========================================= */
+
+.values-section {
+  padding: 80px 0;
+  background-color: var(--light-bg);
+  position: relative;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.title-underline {
+  width: 60px;
+  height: 4px;
+  background-color: var(--secondary-color);
+  margin: 10px auto 40px auto;
+  border-radius: 2px;
+}
+
+/* --- CSS Grid Layout --- */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  align-items: stretch;
+}
+
+/* --- Card Base Styling --- */
+.value-card {
+  background-color: var(--white);
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Subtle top border bar indicator */
+.value-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background-color: var(--primary-color);
+  transition: var(--transition);
+}
+
+.value-card:hover::before {
+  background-color: var(--secondary-color);
+  height: 8px;
+}
+
+/* --- Hover Effect & Animations --- */
+.value-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* --- Icon Container --- */
+.card-icon {
+  width: 80px;
+  height: 80px;
+  background-color: rgba(43, 92, 143, 0.1); /* Subtle background tint */
+  color: var(--primary-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 25px auto;
+  font-size: 2rem;
+  transition: all 0.4s ease;
+}
+
+.value-card:hover .card-icon {
+  background-color: var(--secondary-color);
+  color: var(--white);
+  transform: rotateY(180deg); /* 3D Flip effect on hover */
+}
+
+/* --- Card Typography --- */
+.value-card h3 {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.value-card p {
+  color: #666;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .value-card {
+    padding: 30px 20px;
+  }
+}
+/* =========================================
+   Our Programs Section
+========================================= */
+
+.programs-section {
+  padding: 80px 0;
+  background-color: var(--white);
+}
+
+/* --- CSS Grid Layout --- */
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  align-items: stretch;
+}
+
+/* --- Program Card Styling --- */
+.program-card {
+  background-color: var(--light-bg);
+  border-radius: 18px;
+  padding: 40px 25px 30px 25px;
+  position: relative;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* --- Card Hover & Animation Effects --- */
+.program-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 35px rgba(43, 92, 143, 0.12);
+  border-color: var(--primary-color);
+  background-color: var(--white);
+}
+
+/* --- Age Badge Indicator --- */
+.program-badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background-color: var(--secondary-color);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+/* --- Icon Box with Hover Rotation --- */
+.program-icon {
+  width: 75px;
+  height: 75px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px auto 22px auto;
+  font-size: 1.8rem;
+  transition: all 0.4s ease;
+  box-shadow: 0 8px 18px rgba(43, 92, 143, 0.25);
+}
+
+.program-card:hover .program-icon {
+  transform: scale(1.1) rotate(8deg);
+  background-color: var(--secondary-color);
+  box-shadow: 0 10px 22px rgba(255, 159, 28, 0.35);
+}
+
+/* --- Typography --- */
+.program-card h3 {
+  font-size: 1.45rem;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.program-card p {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+/* --- Feature Bullets List --- */
+.program-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  border-top: 1px dashed rgba(0, 0, 0, 0.1);
+  padding-top: 18px;
+}
+
+.program-features li {
+  font-size: 0.88rem;
+  color: var(--dark-text);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.program-features li i {
+  color: var(--secondary-color);
+  font-size: 0.95rem;
+}
+
+/* --- Responsive Layout Rules --- */
+@media (max-width: 992px) {
+  .programs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .programs-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .program-card {
+    padding: 35px 20px 25px 20px;
+  }
+}
+/* =========================================
+   Our Core Values Section (Matching Image Design)
+========================================= */
+
+.core-values-section {
+  position: relative;
+  width: 100%;
+  padding: 80px 20px;
+  
+  /* Uses student picture 4.jfif with full cover positioning */
+  background: url('../assets/images/4.jfif') no-repeat center center/cover;
+  background-attachment: fixed; /* Parallax effect */
+  
+  text-align: center;
+  color: var(--white);
+  z-index: 1;
+}
+
+/* Dark semi-transparent overlay like the screenshot */
+.core-values-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.82); /* Deep dark blue overlay */
+  z-index: 2;
+}
+
+.core-values-content {
+  position: relative;
+  z-index: 3;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Title & Yellow Underline */
+.core-values-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.core-values-line {
+  width: 50px;
+  height: 4px;
+  background-color: var(--secondary-color); /* Bright Orange/Yellow */
+  margin: 0 auto 50px auto;
+  border-radius: 2px;
+}
+
+/* --- 3-Column Grid Layout --- */
+.core-values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px 25px; /* Vertical gap: 20px, Horizontal gap: 25px */
+}
+
+/* Glassmorphism Rounded Pill Design */
+.value-pill {
+  background: rgba(255, 255, 255, 0.12); /* Translucent fill */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  
+  border: 1px solid rgba(255, 255, 255, 0.35); /* Subtle white border */
+  border-radius: 12px; /* Soft rounded corners */
+  
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--white);
+  
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.value-pill i {
+  font-size: 1.1rem;
+  color: var(--secondary-color); /* Icon matches yellow/orange accent */
+  transition: transform 0.3s ease;
+}
+
+/* Hover Effect */
+.value-pill:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: var(--secondary-color);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.value-pill:hover i {
+  transform: scale(1.2);
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 992px) {
+  .core-values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .core-values-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .core-values-title {
+    font-size: 2.1rem;
+  }
+  
+  .value-pill {
+    padding: 14px 15px;
+    font-size: 0.95rem;
+  }
+}
+
+/* =========================================
+   Visit & Directions Section
+========================================= */
+
+.visit-section {
+  padding: 80px 0;
+  background-color: var(--light-bg);
+}
+
+/* Two-column layout matching the screenshot */
+.visit-wrapper {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 25px;
+  align-items: stretch;
+}
+
+/* --- Dark Left Info Card --- */
+.visit-card {
+  background-color: #2b3543; /* Dark slate blue-grey */
+  border-radius: 16px;
+  padding: 40px 35px;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Top Icon Pin */
+.visit-card-icon {
+  width: 48px;
+  height: 48px;
+  background-color: rgba(255, 159, 28, 0.2);
+  color: var(--secondary-color);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+}
+
+.visit-title {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.visit-subtitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-bottom: 35px;
+  display: block;
+}
+
+/* Info List Items */
+.visit-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.visit-info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 1.05rem;
+  color: #e2e8f0;
+}
+
+.visit-info-item a {
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.visit-info-item a:hover {
+  color: var(--secondary-color);
+}
+
+/* Square Icon Containers */
+.info-icon-box {
+  width: 42px;
+  height: 42px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-color);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Button */
+.btn-maps {
+  margin-top: auto;
+  background-color: var(--secondary-color);
+  color: var(--white);
+  padding: 14px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  width: fit-content;
+}
+
+.btn-maps:hover {
+  background-color: #e08b12;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(255, 159, 28, 0.3);
+}
+
+/* --- Right Side Map --- */
+.visit-map-container {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  min-height: 480px;
+}
+
+.visit-map-container iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 992px) {
+  .visit-wrapper {
+    grid-template-columns: 1fr;
+  }
+  
+  .visit-map-container {
+    height: 380px;
+    min-height: 380px;
+  }
+}
+/* =========================================
+   Academics Page Styles
+========================================= */
+
+/* Top Banner Header */
+.page-banner {
+  position: relative;
+  width: 100%;
+  padding: 120px 20px 70px 20px;
+  background: url('../assets/images/3_3.jfif') no-repeat center center/cover;
+  color: var(--white);
+  text-align: center;
+}
+
+.banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.75);
+  z-index: 1;
+}
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+}
+
+.banner-content h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.banner-content p {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+}
+
+/* Active Nav Link Styling */
+.nav-links a.active {
+  color: var(--secondary-color);
+  font-weight: 700;
+}
+
+/* Academic Framework Grid */
+.academic-overview {
+  padding: 80px 0;
+  background-color: var(--light-bg);
+}
+
+.academic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.academic-card {
+  background: var(--white);
+  padding: 35px 25px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.academic-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.academic-icon {
+  width: 70px;
+  height: 70px;
+  background-color: rgba(43, 92, 143, 0.1);
+  color: var(--primary-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+  font-size: 1.8rem;
+}
+
+.academic-card h3 {
+  color: var(--primary-color);
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+}
+
+.academic-card p {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Core Learning Areas Grid */
+.subjects-section {
+  padding: 80px 0;
+  background-color: var(--white);
+}
+
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.subject-item {
+  background-color: var(--light-bg);
+  padding: 20px 25px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.subject-item:hover {
+  background-color: var(--white);
+  border-color: var(--secondary-color);
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.subject-item i {
+  font-size: 1.4rem;
+  color: var(--secondary-color);
+}
+
+.subject-item span {
+  font-weight: 600;
+  color: var(--dark-text);
+  font-size: 0.98rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .academic-grid,
+  .subjects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .academic-grid,
+  .subjects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================================
+   Academic Banner Title Animation
+========================================= */
+
+/* Slide-in animation definition */
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px); /* Starts 100px to the left */
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0); /* Ends in its normal position */
+  }
+}
+
+/* Apply animation to the Academic Excellence title */
+.banner-content h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  animation: slideInFromLeft 1.2s ease-out forwards;
+}
+
+/* Optional: Subtle fade-in for the subtitle below it */
+.banner-content p {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  animation: slideInFromLeft 1.2s ease-out 0.3s forwards;
+  opacity: 0; /* Starts hidden until delay finishes */
+}
+/* =========================================
+   Contact Page Styles
+========================================= */
+
+/* Top Info Cards Grid */
+.contact-info-section {
+  padding: 60px 0;
+  background-color: var(--light-bg);
+}
+
+.contact-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.contact-card {
+  background-color: var(--white);
+  padding: 30px 20px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(43, 92, 143, 0.12);
+  border-color: var(--secondary-color);
+}
+
+.contact-card-icon {
+  width: 60px;
+  height: 60px;
+  background-color: rgba(43, 92, 143, 0.1);
+  color: var(--primary-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px auto;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.contact-card:hover .contact-card-icon {
+  background-color: var(--secondary-color);
+  color: var(--white);
+}
+
+.contact-card h3 {
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.contact-card p,
+.contact-card a {
+  font-size: 0.95rem;
+  color: #555;
+  text-decoration: none;
+  line-height: 1.5;
+}
+
+.contact-card a:hover {
+  color: var(--secondary-color);
+}
+
+/* Main Contact Section (Form + Map) */
+.contact-main-section {
+  padding: 80px 0;
+  background-color: var(--white);
+}
+
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: stretch;
+}
+
+/* Contact Form Styling */
+.contact-form-container {
+  background-color: var(--light-bg);
+  padding: 40px;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.form-header h2 {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 8px;
+}
+
+.form-header p {
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+}
+
+.contact-form .form-group {
+  margin-bottom: 20px;
+}
+
+.contact-form label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--dark-text);
+  margin-bottom: 8px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.3s ease;
+  background-color: var(--white);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(43, 92, 143, 0.15);
+}
+
+.btn-submit {
+  width: 100%;
+  background-color: var(--secondary-color);
+  color: var(--white);
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+  background-color: #e08b12;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 159, 28, 0.3);
+}
+
+/* Map Container */
+.contact-map-container {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  min-height: 450px;
+}
+
+/* Responsive Rules */
+@media (max-width: 992px) {
+  .contact-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+  }
+  
+  .contact-map-container {
+    height: 380px;
+  }
+}
+
+@media (max-width: 576px) {
+  .contact-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .contact-form-container {
+    padding: 25px 20px;
+  }
+}
+/* Footer Logo Link Alignment */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 15px;
+}
+
+/* Footer Image Logo Sizing */
+.footer-logo-img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  background-color: var(--white);
+  padding: 2px;
+}
+/* =========================================
+   Stats Counter Section Styles
+========================================= */
+.stats-section {
+  padding: 60px 0;
+  background-color: var(--primary-color, #1e293b);
+  color: #ffffff;
+}
+
+.stats-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 35px 45px;
+  border-radius: 16px;
+  text-align: center;
+  min-width: 240px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  color: var(--secondary-color, #ff9f1c);
+  margin-bottom: 15px;
+}
+
+.stat-number-wrapper {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.plus-sign {
+  color: var(--secondary-color, #ff9f1c);
+}
+
+.stat-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0;
+}
+/* --- New Slideshow Styles --- */
+
+/* Parent for the slideshow within hero-content */
+.hero .slideshow-container {
+  position: absolute; /* Place relative to hero-content */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* Prevent horizontal scroll */
+  z-index: -2; /* Place behind existing text but potentially in front of an image overlay */
+}
+
+/* Base styles for each slide */
+.hero .slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover; /* Fill the element without stretching */
+  background-position: center; /* Center the image */
+  opacity: 0; /* Hidden by default */
+  transition: opacity 1.5s ease-in-out; /* Smooth fade in/out */
+  z-index: -1; /* Slides go behind caption and other content */
+}
+
+/* Style for the current active slide */
+.hero .slide.current {
+  opacity: 1; /* Make it visible */
+  z-index: 1; /* Bring it forward (of other slides, but still behind captions) */
+}
+
+/* --- Slideshow Navigation Buttons --- */
+.hero-content .prev, .hero-content .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%; /* Center vertically */
+  width: auto;
+  margin-top: -30px; /* Offset for centered button */
+  padding: 16px;
+  color: white; /* Contrast with dark images */
+  font-weight: bold;
+  font-size: 20px;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+  z-index: 10; /* Bring in front of slides */
+  transition: 0.6s ease;
+  text-decoration: none;
+}
+
+.hero-content .next {
+  right: 0; /* Push next to the right */
+  border-radius: 3px 0 0 3px;
+}
+
+.hero-content .prev:hover, .hero-content .next:hover {
+  background-color: rgba(0, 0, 0, 0.8); /* Darker hover effect */
+}
+
+/* --- Optional: Add a simple overlay only behind the caption text for better contrast --- */
+.hero .hero-text {
+  /* Current styles */
+  background: rgba(255, 255, 255, 0.85); /* Consider darkening slightly for better contrast */
+  /* Or use a dark semi-transparent blue for Ecole the Blessing */
+  /* background: rgba(0, 48, 73, 0.7);  */
+}
+/* Orange text highlight class */
+.banner-content h1 .highlight {
+  color: var(--secondary-color, #ff9f1c); /* Uses your primary orange accent color */
+}
+/* =========================================
+   Academic Framework Cards & Animations
+========================================= */
+
+.framework-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: -80px;
+}
+
+/* Base Card Styling */
+.framework-card {
+  background: #ffffff;
+  padding: 35px 25px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+  /* Smooth transition for hover effects */
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.4s ease,
+              border-color 0.4s ease;
+  
+  /* Entrance Fade-In Animation */
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Animated Top Accent Line (Orange) */
+.framework-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--secondary-color, #ff9f1c); /* Orange */
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+/* --- HOVER ANIMATIONS --- */
+
+/* 1. Lift and Shadow Effect */
+.framework-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+  border-color: rgba(255, 159, 28, 0.3);
+}
+
+/* 2. Slide-in Top Orange Line */
+.framework-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* 3. Icon Pop & Subtle Rotation */
+.framework-card .card-icon {
+  font-size: 2.5rem;
+  color: var(--secondary-color, #ff9f1c);
+  margin-bottom: 20px;
+  display: inline-block;
+  transition: transform 0.4s ease;
+}
+
+.framework-card:hover .card-icon {
+  transform: scale(1.2) rotate(8deg);
+}
+
+/* Keyframe Entrance Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* =========================================
+   About Us Page Styling
+========================================= */
+
+.section-padding {
+  padding: 70px 0;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.highlight {
+  color: var(--secondary-color, #ff9f1c); /* Orange Accent */
+}
+
+/* Page Banner */
+.page-banner {
+  position: relative;
+  background: #1e293b;
+  padding: 80px 0;
+  color: #ffffff;
+}
+
+.page-banner h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.sub-title {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--secondary-color, #ff9f1c);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+/* About Overview Grid */
+.about-grid, .leadership-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.about-image img, .leadership-image img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  object-fit: cover;
+}
+
+/* Pillars Cards (Mission, Vision, Values) */
+.mission-vision {
+  background-color: #f8fafc;
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.pillar-card {
+  background: #ffffff;
+  padding: 35px 25px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Top Orange Border Hover Effect */
+.pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--secondary-color, #ff9f1c);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+}
+
+.pillar-card:hover::before {
+  transform: scaleX(1);
+}
+
+.pillar-icon {
+  font-size: 2.2rem;
+  color: var(--secondary-color, #ff9f1c);
+  margin-bottom: 15px;
+}
+
+/* Responsive adjustments for Mobile */
+@media (max-width: 768px) {
+  .about-grid, .leadership-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Container for all background slides */
+.hero-slides {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  
+}
+
+/* Base slide (hidden by default) */
+.hero-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 1.5s ease-in-out; /* Smooth fade effect */
+
+}
+
+/* Active slide (fades in and sits above other slides) */
+.hero-slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+/* =========================================
+   Gallery Grid & Hover Styling
+========================================= */
+
+.gallery-filter {
+  margin-bottom: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background-color: var(--secondary-color, #ff9f1c); /* Orange */
+  color: #ffffff;
+  border-color: var(--secondary-color, #ff9f1c);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* Hover Zoom & Overlay Effect */
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.85), transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1); /* Subtle zoom */
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-overlay h3 {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+  color: #ffffff;
+}
+
+.gallery-overlay p {
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  margin: 0;
+}
+/* =========================================
+   Leadership Image Height Fix
+========================================= */
+
+.leadership-image img {
+  width: 100%;
+  max-height: 530px;       /* Adjust this value (e.g., 300px or 350px) to your liking */
+  object-fit: cover;       /* Ensures the image crops nicely without stretching */
+  object-position: center; /* Keeps faces/center of the photo visible */
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+/* =========================================
+   Principal / About Image Height Fix (Index)
+========================================= */
+
+.principal-img-box img {
+  width: 100%;
+  max-height: 560px;       /* Adjust between 300px - 350px as needed */
+  object-fit: cover;       /* Keeps the image cropped neatly without stretching */
+  object-position: top;    /* Focuses on the face/top section of the photo */
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+/* =========================================
+   Language Selector Styling
+========================================= */
+
+.language-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  padding: 6px 12px;
+  border-radius: 20px;
+  margin-left: 15px;
+}
+
+.language-selector i {
+  color: var(--secondary-color, #ff9f1c); /* Orange Globe Icon */
+  font-size: 0.95rem;
+}
+
+.language-selector select {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.language-selector select option {
+  background: #ffffff;
+  color: #1e293b;
+}
+/* =========================================
+   Academic Framework Heading Styling
+========================================= */
+
+.section-header {
+  max-width: 720px;
+  margin: 0 auto 50px auto;
+  text-align: center;
+}
+
+/* 1. Top Badge / Pill Label */
+.sub-title-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--secondary-color, #ff9f1c); /* Orange */
+  background: rgba(255, 159, 28, 0.12);   /* Soft orange background tint */
+  padding: 6px 18px;
+  border-radius: 30px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  border: 1px solid rgba(255, 159, 28, 0.3);
+}
+
+/* 2. Main Heading Title */
+.section-header .section-title {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: #1e293b; /* Dark Slate Blue */
+  margin-bottom: 15px;
+  line-height: 1.25;
+}
+
+.section-header .section-title .highlight {
+  color: var(--secondary-color, #ff9f1c); /* Orange word highlight */
+}
+
+/* 3. Decorative Center Divider with Center Dot */
+.heading-line {
+  width: 90px;
+  height: 3px;
+  background-color: var(--secondary-color, #ff9f1c);
+  margin: 0 auto 20px auto;
+  border-radius: 4px;
+  position: relative;
+}
+
+.heading-line::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  background-color: #1e293b;
+  border: 2px solid var(--secondary-color, #ff9f1c);
+  border-radius: 50%;
+}
+
+/* 4. Sub-description Text */
+.section-description {
+  font-size: 1.05rem;
+  color: #64748b; /* Soft gray-blue text */
+  line-height: 1.6;
+  margin: 0 auto;
+}
+
+/* Responsive adjustments for Mobile */
+@media (max-width: 768px) {
+  .section-header .section-title {
+    font-size: 1.8rem;
+  }
+  
+  .section-description {
+    font-size: 0.95rem;
+  }
+}
+/* =========================================
+   Our Core Pillars Section Styling
+========================================= */
+
+.mission-vision {
+  background-color: #f8fafc; /* Clean subtle background */
+  padding: 80px 0;
+}
+
+/* Pillars Cards Grid */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+/* Individual Card Setup */
+.pillar-card {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Animated Top Orange Line */
+.pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--secondary-color, #ff9f1c); /* Orange Accent */
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+/* Circular Soft Icon Badge */
+.pillar-icon-box {
+  width: 70px;
+  height: 70px;
+  background-color: rgba(255, 159, 28, 0.12); /* Soft orange background tint */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  transition: transform 0.4s ease, background-color 0.4s ease;
+}
+
+.pillar-icon-box i {
+  font-size: 1.8rem;
+  color: var(--secondary-color, #ff9f1c); /* Icon Orange */
+  transition: color 0.4s ease;
+}
+
+/* Card Heading */
+.pillar-card h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 12px;
+}
+
+/* Card Paragraph Text */
+.pillar-card p {
+  font-size: 0.98rem;
+  color: #64748b;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* --- HOVER EFFECTS --- */
+
+/* 1. Lift Card up smoothly */
+.pillar-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.08);
+  border-color: rgba(255, 159, 28, 0.3);
+}
+
+/* 2. Slide-in Top Orange Line */
+.pillar-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* 3. Rotate & Solidify Icon Badge */
+.pillar-card:hover .pillar-icon-box {
+  background-color: var(--secondary-color, #ff9f1c);
+  transform: rotate(8deg) scale(1.08);
+}
+
+.pillar-card:hover .pillar-icon-box i {
+  color: #ffffff; /* Turns white on hover */
+}
+/* =========================================
+   Contact Form Modern Styling
+========================================= */
+
+/* Main Form Outer Card */
+.contact-form-card {
+  background: #ffffff;
+  padding: 45px 40px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s ease;
+}
+
+.contact-form-card:hover {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+/* Header Inside Form */
+.form-header {
+  margin-bottom: 30px;
+}
+
+.form-header h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 10px 0 8px 0;
+}
+
+.form-header p {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+/* Form Two-Column Row */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+/* Labels */
+.input-group label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+/* Wrapper for Inputs + Icons */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Field Icons */
+.input-icon {
+  position: absolute;
+  left: 16px;
+  color: #94a3b8;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+  pointer-events: none;
+}
+
+.textarea-wrapper .input-icon {
+  top: 18px; /* Aligns icon to top for textarea */
+}
+
+/* Input Fields, Select, & Textarea */
+.input-wrapper input,
+.input-wrapper select,
+.input-wrapper textarea {
+  width: 100%;
+  padding: 14px 16px 14px 46px; /* Extra padding-left for icon */
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1e293b;
+  background-color: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+/* Focus State (Orange Outline & Glow) */
+.input-wrapper input:focus,
+.input-wrapper select:focus,
+.input-wrapper textarea:focus {
+  background-color: #ffffff;
+  border-color: var(--secondary-color, #ff9f1c);
+  box-shadow: 0 0 0 4px rgba(255, 159, 28, 0.15);
+}
+
+/* Changes Icon color when input is active */
+.input-wrapper input:focus ~ .input-icon,
+.input-wrapper select:focus ~ .input-icon,
+.input-wrapper textarea:focus ~ .input-icon,
+.input-wrapper:focus-within .input-icon {
+  color: var(--secondary-color, #ff9f1c);
+}
+
+/* Textarea Customizing */
+.input-wrapper textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Send Button */
+.btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px 30px;
+  background-color: var(--secondary-color, #ff9f1c); /* Orange */
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 159, 28, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* Hover & Active Button Effects */
+.btn-submit:hover {
+  background-color: #e08b12; /* Slightly darker orange */
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 159, 28, 0.4);
+}
+
+.btn-submit:hover i {
+  transform: translateX(4px) translateY(-2px); /* Paperplane flight effect */
+}
+
+.btn-submit i {
+  transition: transform 0.3s ease;
+}
+
+/* Responsive adjustments for Mobile */
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr; /* Stacks inputs on mobile */
+    gap: 0;
+  }
+
+  .contact-form-card {
+    padding: 30px 20px;
+  }
+}
+/* Hero Section Container */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 85vh; /* Adjust height as preferred */
+  min-height: 500px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Single Static Background Image */
+.hero-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center 20%; /* Keeps faces/heads visible */
+  opacity: 1;
+  z-index: 1;
+}
+
+/* Dark Overlay for Text Readability */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 2;
+}
+
+/* Text Content Container */
+.hero-content {
+  position: relative;
+  z-index: 3;
+  color: #ffffff;
+  max-width: 800px;
+  padding: 0 20px;
+}
+/* =========================================
+   HERO SECTION STYLING
+========================================= */
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 85vh;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Single Background Image with Head/Face Position Fix */
+.hero-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center 20%; /* Prevents cutting off heads */
+  z-index: 1;
+}
+
+/* Semi-transparent Dark Overlay */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 2;
+}
+
+/* Content Container */
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 850px;
+  padding: 0 20px;
+  color: #ffffff;
+}
+
+.hero-content p {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 25px;
+  color: #f1f5f9;
+}
+
+/* =========================================
+   ANIMATED COLORFUL HEADING (Left to Right)
+========================================= */
+
+.hero-title-animated {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  /* Multi-Color Gradient Text */
+  background: linear-gradient(
+    90deg, 
+    #ff9f1c, 
+    #ff4081, 
+    #00e676, 
+    #00b0ff, 
+    #ff9f1c
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* Combined Animations: Left-to-Right Entrance + Color Shift */
+  animation: 
+    slideInLeft 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards,
+    colorShift 6s linear infinite;
+}
+
+/* Entrance Animation: Slide from Left to Right */
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-120px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Continuous Color Shifting Effect */
+@keyframes colorShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Responsive adjustments for Mobile Screens */
+@media (max-width: 768px) {
+  .hero-title-animated {
+    font-size: 2rem;
+  }
+  .hero-content p {
+    font-size: 1rem;
+  }
+}
+/* Card Background Image Setup */
+.program-card.bg-card {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #ffffff;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.program-card.bg-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Dark Gradient Overlay for Readability */
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 23, 42, 0.55) 0%,
+    rgba(15, 23, 42, 0.88) 60%,
+    rgba(15, 23, 42, 0.98) 100%
+  );
+  z-index: 1;
+}
+
+/* Content Container over Overlay */
+.program-card-content {
+  position: relative;
+  z-index: 2;
+  padding: 30px 25px;
+}
+
+.program-card-content h3 {
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin-top: 10px;
+  margin-bottom: 12px;
+}
+
+.program-card-content p {
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Feature List (White/Bright Accent Text) */
+.program-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.program-features li {
+  color: #f8fafc;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.program-features li i {
+  color: #34d399; /* Bright green checkmark */
+  font-size: 1rem;
+}
+/* About Overview Slider Container */
+.about-image-slider {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Individual Slides */
+.about-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  z-index: 1;
+}
+
+.about-slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.about-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Navigation Dots */
+.slider-dots {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+
+.slider-dots .dot {
+  width: 12px;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.slider-dots .dot.active,
+.slider-dots .dot:hover {
+  background-color: #ffffff;
+  transform: scale(1.2);
+}
+body {
+  background-color: #f8fafc;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(239, 68, 68, 0.08) 0px, transparent 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+/* Facilities Grid Layout */
+.facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 35px;
+    margin-top: 50px;
+}
+
+/* Base Facility Card Styling */
+.facility-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 50px 35px;
+    min-height: 480px;
+    display: flex;
+    align-items: flex-end;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    
+    /* Fallback background color in case image loads slowly */
+    background-color: #1e293b; 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Computer Lab Card: Gradient overlay + Background image */
+/* NOTE: Change '60.jpg' or 'images/60.jpg' / '../images/60.jpg' depending on your project folder structure */
+.facility-card.computer-lab {
+    background-image: 
+        linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.88) 100%), 
+        url('50.jpg'); 
+}
+
+/* Library Card: Gradient overlay + Background image */
+.facility-card.library {
+    background-image: 
+        linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.88) 100%), 
+        url('60.jpg');
+}
+
+/* Card Hover Animation */
+.facility-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Content Typography */
+.facility-body {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    width: 100%;
+}
+
+.facility-body h3 {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 14px;
+    letter-spacing: -0.4px;
+    transition: color 0.3s ease;
+}
+
+.facility-card:hover .facility-body h3 {
+    color: #38bdf8;
+}
+
+.facility-body p {
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 25px;
+}
+
+/* Feature Badges */
+.facility-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.facility-features li {
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.35); /* Dark background behind list text for maximum contrast */
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.facility-card:hover .facility-features li {
+    transform: translateX(6px);
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.facility-features li i {
+    color: #22c55e;
+    font-size: 1.15rem;
+}
+/* ==========================================================================
+   MOBILE RESPONSIVE STYLES (Screen sizes 768px and smaller)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+
+    /* Hamburger Button Styling */
+    .hamburger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: 1.25rem;
+        color: #0f172a;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+    .hamburger:active {
+        transform: scale(0.92);
+        background: #e2e8f0;
+    }
+
+    /* Mobile Dropdown Container */
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 4%;
+        right: 4%;
+        width: 92%;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        flex-direction: column;
+        padding: 16px;
+        gap: 10px;
+        border-radius: 16px;
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.18);
+        z-index: 1000;
+        opacity: 0;
+        transform: translateY(-12px);
+        transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Active State (Visible Menu) */
+    .nav-links.active {
+        display: flex;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Individual Menu List Items */
+    .nav-links li {
+        width: 100%;
+        list-style: none;
+    }
+
+    /* Link Styling - Card / Pill Button Look */
+    .nav-links li a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        padding: 14px 18px;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #334155;
+        background: #f8fafc;
+        border: 1px solid #f1f5f9;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.25s ease;
+    }
+
+    /* Icon Color inside Links */
+    .nav-links li a i {
+        font-size: 1.1rem;
+        color: #2563eb; /* Primary Accent Blue */
+        width: 22px;
+        text-align: center;
+        transition: transform 0.25s ease;
+    }
+
+    /* Touch & Hover Feedback */
+    .nav-links li a:active,
+    .nav-links li a:hover {
+        background: #2563eb;
+        color: #ffffff;
+        border-color: #2563eb;
+        transform: translateX(4px);
+    }
+
+    .nav-links li a:active i,
+    .nav-links li a:hover i {
+        color: #ffffff;
+        transform: scale(1.15);
+    }
+
+    /* Currently Active Page Link Styling */
+    .nav-links li a.active-link {
+        background: #1e293b;
+        color: #ffffff;
+        border-color: #1e293b;
+    }
+
+    .nav-links li a.active-link i {
+        color: #38bdf8;
+    }
+}
+/* ==========================================================================
+   DESKTOP SCREEN FIXES (At the bottom of style.css)
+   ========================================================================== */
+
+/* ==========================================================================
+   COMPLETE MOBILE & DESKTOP NAVBAR FIX (Paste at bottom of style.css)
+   ========================================================================== */
+
+/* 1. MOBILE SCREENS (768px and smaller) */
+@media (max-width: 768px) {
+    /* Show hamburger icon */
+    .hamburger {
+        display: flex !important;
+    }
+
+    /* FORCE HIDE nav links by default on mobile */
+    .nav-links {
+        display: none !important;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        flex-direction: column;
+        padding: 20px 0;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        z-index: 1000;
+    }
+
+    /* ONLY show links when active class is added by clicking hamburger */
+    .nav-links.active {
+        display: flex !important;
+    }
+}
+
+/* 2. DESKTOP SCREENS (769px and wider) */
+@media (min-width: 769px) {
+    /* Hide hamburger icon on desktop */
+    .hamburger {
+        display: none !important;
+    }
+
+    /* Force links to display horizontally on desktop */
+    .nav-links {
+        display: flex !important;
+        position: static !important;
+        flex-direction: row !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        width: auto !important;
+    }
+}
+/* ==========================================================================
+   HIDE / SHOW DEDICATED MOBILE & DESKTOP MENUS
+   ========================================================================== */
+
+/* 1. ON DESKTOP (769px and wider): Show desktop menu, hide mobile menu */
+@media (min-width: 769px) {
+    .mobile-nav,
+    .mobile-nav-links,
+    #mobile-nav,
+    .hamburger {
+        display: none !important; /* Hides mobile menu & button on desktop */
+    }
+
+    .desktop-nav,
+    .nav-links-desktop {
+        display: flex !important; /* Displays original desktop links */
+    }
+}
+
+/* 2. ON MOBILE (768px and smaller): Hide desktop menu, show mobile menu toggle */
+@media (max-width: 768px) {
+    .desktop-nav,
+    .nav-links-desktop {
+        display: none !important; /* Hides desktop links on phones */
+    }
+
+    .hamburger {
+        display: flex !important;
+    }
+
+    /* Target class for your mobile menu dropdown */
+    .mobile-nav,
+    .mobile-nav-links {
+        display: none; /* Hidden on mobile until toggled */
+    }
+
+    .mobile-nav.active,
+    .mobile-nav-links.active {
+        display: flex !important;
+    }
+}
+/* Base Desktop Styling for Single Nav */
+@media (min-width: 769px) {
+    .hamburger {
+        display: none !important;
+    }
+
+    .nav-links {
+        display: flex !important;
+        position: static !important;
+        flex-direction: row !important;
+        gap: 25px;
+        background: transparent !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        width: auto !important;
+    }
+}
+
+/* Mobile Styling for Single Nav */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex !important;
+    }
+
+    .nav-links {
+        display: none !important;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-links.active {
+        display: flex !important;
+    }
+}
+/* ==========================================================================
+   HEADER & NAVIGATION STYLES
+   ========================================================================== */
+
+/* Sticky Header Wrapper with Glassmorphism */
+.main-header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+/* Header Container */
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Brand Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #0f172a;
+    text-decoration: none;
+    letter-spacing: -0.3px;
+    transition: color 0.25s ease;
+}
+
+.logo i {
+    color: #2563eb; /* Primary accent blue */
+    font-size: 1.45rem;
+}
+
+.logo:hover {
+    color: #2563eb;
+}
+
+
+/* ==========================================================================
+   1. DESKTOP NAVIGATION (Screens 769px and larger)
+   ========================================================================== */
+
+@media (min-width: 769px) {
+    /* Always hide mobile hamburger button on desktop */
+    .hamburger {
+        display: none !important;
+    }
+
+    /* Desktop Navigation List */
+    .nav-links {
+        display: flex !important;
+        align-items: center;
+        gap: 6px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        position: static !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        width: auto !important;
+    }
+
+    /* Nav Item Link */
+    .nav-links li a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #475569;
+        text-decoration: none;
+        border-radius: 10px;
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-links li a i {
+        font-size: 0.95rem;
+        color: #64748b;
+        transition: color 0.25s ease;
+    }
+
+    /* Hover State */
+    .nav-links li a:hover {
+        color: #2563eb;
+        background: #f1f5f9;
+    }
+
+    .nav-links li a:hover i {
+        color: #2563eb;
+    }
+
+    /* Active Page Link */
+    .nav-links li a.active-link {
+        color: #ffffff;
+        background: #2563eb;
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+    }
+
+    .nav-links li a.active-link i {
+        color: #ffffff;
+    }
+}
+
+
+/* ==========================================================================
+   2. MOBILE NAVIGATION (Screens 768px and smaller)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    /* Mobile Hamburger Toggle Button */
+    .hamburger {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: 1.2rem;
+        color: #0f172a;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .hamburger:active {
+        transform: scale(0.92);
+        background: #e2e8f0;
+    }
+
+    /* Floating Dropdown Card Menu */
+    .nav-links {
+        display: none !important; /* Hidden by default */
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 16px;
+        right: 16px;
+        background: #ffffff;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        list-style: none;
+        margin: 0;
+        z-index: 1000;
+    }
+
+    /* Revealed state toggled by JavaScript */
+    .nav-links.active {
+        display: flex !important;
+        animation: mobileMenuFade 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    /* Touch-friendly Pill Links for Mobile */
+    .nav-links li a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: #334155;
+        text-decoration: none;
+        background: #f8fafc;
+        border-radius: 10px;
+        border: 1px solid #f1f5f9;
+        transition: all 0.2s ease;
+    }
+
+    .nav-links li a i {
+        font-size: 1.05rem;
+        color: #2563eb;
+        width: 20px;
+        text-align: center;
+    }
+
+    /* Touch / Hover Effects */
+    .nav-links li a:active,
+    .nav-links li a:hover {
+        background: #2563eb;
+        color: #ffffff;
+        border-color: #2563eb;
+    }
+
+    .nav-links li a:active i,
+    .nav-links li a:hover i {
+        color: #ffffff;
+    }
+
+    /* Active Page Link on Mobile */
+    .nav-links li a.active-link {
+        background: #0f172a;
+        color: #ffffff;
+        border-color: #0f172a;
+    }
+
+    .nav-links li a.active-link i {
+        color: #38bdf8;
+    }
+}
+
+/* Mobile Menu Animation */
+@keyframes mobileMenuFade {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Logo Flex Wrapper */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+    text-decoration: none;
+    
+}
+
+/* Responsive Image Sizing */
+.school-logo-img {
+    height: 48px;          /* Set fixed height to fit navbar */
+    width: auto;           /* Keeps original proportions */
+    object-fit: contain;
+    border-radius: 6px;    /* Optional soft corners */
+}
+
+/* Adjust size on mobile devices */
+@media (max-width: 768px) {
+    .school-logo-img {
+        height: 40px;
+    }
+    .logo span {
+        font-size: 1.05rem;
+    }
+}
+/* Reduce left container padding to push logo close to the left edge */
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px; /* Decreased left/right padding to 16px */
+    max-width: 100%;    /* Allows header content to stretch wider across the screen */
+    width: 100%;
+}
+
+/* Ensure Logo sits flush to the left boundary */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;           /* Tight spacing between logo image and text */
+    margin-left: 0;
+    padding-left: 0;
+    text-decoration: none;
+}
+
+/* Keep logo image crisp and compact */
+.school-logo-img {
+    height: 42px;
+    width: auto;
+    object-fit: contain;
+}
